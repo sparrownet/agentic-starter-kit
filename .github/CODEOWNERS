@@ -1,0 +1,16 @@
+# CODEOWNERS — Protect Agent Guardrails and SDLC Governance
+# Any PR modifying agent instructions, installer scripts, or SDLC rules requires review from code owners.
+# NOTE: Template adopters should replace @sparrownet with their own GitHub handle or org team,
+# and enable Branch Protection / Rulesets requiring Code Owner reviews on `main`.
+
+# Global owner fallback
+*                       @sparrownet
+
+# Mandatory Agent Directives, Installer & Rules Security Boundary
+/.github/               @sparrownet
+/AGENTS.md              @sparrownet
+/CLAUDE.md              @sparrownet
+/.agents/               @sparrownet
+/.agents/rules/         @sparrownet
+/skills/                @sparrownet
+/scripts/               @sparrownet
