@@ -10,6 +10,14 @@ Thumbs.db
 *.pem
 *.key
 
+# Backups & Data Exports
+backups/
+*.sql
+*.dump
+*.bak
+*.csv
+*backup*.json
+
 # Logs
 *.log
 npm-debug.log*
