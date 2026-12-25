@@ -6,9 +6,9 @@
 
 [![Google Antigravity Ready](https://img.shields.io/badge/Google%20Antigravity-Ready-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://antigravity.google)
 [![Claude Code Compatible](https://img.shields.io/badge/Claude%20Code-Compatible-D97706?style=for-the-badge&logo=anthropic&logoColor=white)](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code)
-[![Agentic SDLC Protocol](https://img.shields.io/badge/Agentic%20SDLC-Protocol%20v1.0-6366F1?style=for-the-badge&logo=codewars&logoColor=white)](#-the-agentic-sdlc-lifecycle)
+[![Agentic SDLC Protocol](https://img.shields.io/badge/Agentic%20SDLC-Protocol%20v2.0-6366F1?style=for-the-badge&logo=codewars&logoColor=white)](#-the-agentic-sdlc-lifecycle)
 [![Zero Dependency Drift](https://img.shields.io/badge/Zero--Drift-Strict%20Guardrails-EC4899?style=for-the-badge)](#-core-guardrails-enforced)
-[![Security Hardened](https://img.shields.io/badge/Security-Secret%20Safety-059669?style=for-the-badge&logo=shieldsdotio&logoColor=white)](#-security--governance)
+[![Security Hardened](https://img.shields.io/badge/Security-Two--Stage%20Audits-059669?style=for-the-badge&logo=shieldsdotio&logoColor=white)](#-security--governance)
 [![Git Workflow](https://img.shields.io/badge/Git%20Workflow-Initiative%20Branches-8B5CF6?style=for-the-badge&logo=git&logoColor=white)](#-core-guardrails-enforced)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
 
@@ -28,21 +28,22 @@
 
 ## 💡 Why Agentic SDLC Starter Kit?
 
-Standard AI coding assistants often produce uncontrolled scope creep, monolithic untracked commits, unauthorized dependency installations, and broken builds.
+Standard AI coding assistants often produce uncontrolled scope creep, monolithic untracked commits, unauthorized dependency installations, insecure shortcuts, and broken production cutovers.
 
-The **Agentic SDLC Starter Kit** provides a battle-tested operational framework that turns AI coding agents into disciplined engineering team members. It establishes transparent communication protocols, mandatory initiative tracking, isolated Git branches, automated test harnesses, and strict review gates.
+The **Agentic SDLC Starter Kit** provides a battle-tested operational framework that turns AI coding agents into disciplined engineering team members. It establishes transparent communication protocols, mandatory initiative tracking, two-stage security & adversarial architecture audits, isolated 3-tier databases, parallel subagent contracts, and zero-downtime rollout playbooks.
 
 ---
 
 ## ✨ Key Features
 
 - 🛡️ **Mandatory Transparency First:** The agent must explain its intent, rationale, and target files before executing terminal commands or modifying code.
-- 🔒 **Zero Secret Leakage:** Strict policy forbidding credentials, private tokens, API keys, and `.env` data from being committed, logged, or written to markdown plans.
+- 🔒 **Two-Stage Security Audits & Zero Secret Leakage:** Read-only Security Auditor runs both Pre-PRD (threat model) and Pre-PR (diff scan), paired with strict anti-leakage rules and hardened backup `.gitignore` defaults.
+- 🗄️ **3-Tier DB Isolation & Zero-Downtime Rollouts:** Strict separation across Prod (`DATABASE_URL`), Dev (`DATABASE_URL_DEV`), and Test (`DATABASE_URL_TEST`), mandatory checksummed Backup-First snapshots, and `Expand → Deploy → Contract` migrations with explicit user approval.
 - 📦 **Zero-Drift Dependency Policy:** No `npm install`, `pip install`, or system packages are installed autonomously. All external additions require explicit trade-off justification and user approval.
-- 📋 **Dual-Blueprint Planning (PRD + Execution Plan):** Every initiative is tracked in a central dashboard (`docs/INITIATIVES.md`) and requires both a Product Requirements Document (`PRD.md`) and a step-by-step Technical Execution Plan (`EXECUTION_PLAN.md`).
-- 🌿 **Disciplined Git Initiative Branching:** Work is isolated in dedicated long-lived initiative branches (`feature/initiative-xx-...`) with atomic Conventional Commits and co-located unit tests.
-- 🤖 **Universal Subagent Delegation:** Out-of-the-box delegation patterns for Backend/Core, Frontend/UI, Architectural Review, and QA Verification agents across Antigravity and Claude Code.
-- ⚡ **1-Command Zero-Friction Setup:** Scaffold any new or existing repository with safe, non-destructive installer backups.
+- 📋 **Dual-Blueprint Planning (PRD + Execution Plan):** Every initiative is tracked in `docs/INITIATIVES.md` with Non-Goals, Locked Backend ↔ Frontend API Contracts, Environment Matrices, and Rollback Playbooks.
+- 🌿 **Disciplined Git Initiative Branching:** Work stays on dedicated `feature/initiative-xx-...` branches with atomic Conventional Commits, co-located tests, and pre-merge `Done` status sync.
+- 🤖 **Parallel Subagent Orchestration:** Specialized roles (Backend, Frontend, Security Auditor, Adversarial Architect, Chief Tech Lead, Product/Domain Specialists, QA) with disjoint file ownership and locked API contracts.
+- ⚡ **Autonomous Execution Mode:** Decisions are batched up front in Phase 0 so approved work runs end-to-end without unnecessary interruptions—pausing only at hard approval gates.
 
 ---
 
@@ -50,17 +51,16 @@ The **Agentic SDLC Starter Kit** provides a battle-tested operational framework 
 
 ```mermaid
 flowchart TD
-    A[💡 User Request / Feature Goal] --> B[🔍 Rule Discovery & Intake<br/><i>.agents/rules/</i>]
-    B --> C[📝 Register Initiative<br/><i>docs/INITIATIVES.md</i>]
-    C --> D[📑 Draft PRD & Execution Plan<br/><i>docs/INITIATIVE-XX-NAME/</i>]
-    D --> E[🌿 Create Initiative Branch<br/><i>feature/initiative-xx-name</i>]
-    E --> F[🤖 Subagent Delegation<br/><i>Backend / Frontend / QA</i>]
-    F --> G[🧪 Co-located Tests & Atomic Commits<br/><i>Conventional Commits</i>]
-    G --> H[✅ Test Suite & Build Verification<br/><i>Automated Test Harness</i>]
-    H --> I[🚀 Open Pull Request<br/><i>gh pr create</i>]
-    I --> J{👤 User Merge Approval}
-    J -->|✅ Approved| K[🔀 Merge to main & Update Dashboard]
-    J -->|🔄 Feedback| F
+    A[💡 User Request / Feature Goal] --> B[🔍 Rule Discovery & Empirical Intake<br/><i>.agents/rules/ + Live Code Check</i>]
+    B --> C[📝 Register Initiative & Draft Docs<br/><i>PRD.md + EXECUTION_PLAN.md</i>]
+    C --> D[🛡️ Pre-Flight Reviews & Contract Lock<br/><i>Security Auditor + Architect + Tech Lead</i>]
+    D --> E[🌿 Branch & Backup-First Gate<br/><i>feature/initiative-xx + Read-Only Backup</i>]
+    E --> F[🤖 Parallel Subagent Execution<br/><i>Disjoint Trees: Backend + Frontend</i>]
+    F --> G[🧪 Tests, Build & Pre-PR Security Audit<br/><i>DATABASE_URL_TEST + Diff Scan</i>]
+    G --> H[🚀 Atomic Commits & Open PR<br/><i>gh pr create</i>]
+    H --> I{👤 User Rollout & Merge Approval}
+    I -->|✅ Approved| J[🔀 Mark Done, Merge & Contract<br/><i>Zero-Downtime Cutover</i>]
+    I -->|🔄 Feedback| F
 ```
 
 ---
@@ -70,24 +70,25 @@ flowchart TD
 ```
 .
 ├── .github/
-│   └── CODEOWNERS                     # Protects agent instructions from PR tampering
-├── AGENTS.md                          # Primary operating rules & transparency directives
-├── CLAUDE.md                          # Claude Code entrypoint (zero-drift pointer to AGENTS.md)
+│   └── CODEOWNERS                        # Protects agent instructions from PR tampering
+├── AGENTS.md                             # Primary operating rules, autonomy & verification rules
+├── CLAUDE.md                             # Claude Code entrypoint (zero-drift pointer to AGENTS.md)
 ├── .agents/
 │   └── rules/
-│       ├── git_branch_pr_workflow.md  # Mandatory Git branching & PR protocol
-│       ├── initiative_tracking.md     # Single Source of Truth dashboard sync
-│       └── subagent_delegation.md     # Specialist subagent orchestration patterns
+│       ├── db_environment_isolation.md   # 3-tier DB isolation, Backup-First & Expand/Contract rules
+│       ├── git_branch_pr_workflow.md     # Mandatory Git branching & PR protocol
+│       ├── initiative_tracking.md        # Single Source of Truth dashboard sync
+│       └── subagent_delegation.md        # Specialist subagents, 2-stage audits & parallel rules
 ├── docs/
-│   ├── INITIATIVES.md                 # Central initiative registry & status dashboard
+│   ├── INITIATIVES.md                    # Central initiative registry & status dashboard
 │   └── templates/
-│       ├── PRD_TEMPLATE.md            # Standardized PRD blueprint
-│       └── EXECUTION_PLAN_TEMPLATE.md # Step-by-step Technical Execution Plan blueprint
+│       ├── PRD_TEMPLATE.md               # PRD blueprint (Contracts, Non-Goals, Env Matrix, Security)
+│       └── EXECUTION_PLAN_TEMPLATE.md    # Technical Execution Plan & Rollback Playbook blueprint
 ├── skills/
 │   └── agentic-sdlc/
-│       └── SKILL.md                   # Antigravity skill definition for SDLC automation
+│       └── SKILL.md                      # Antigravity skill definition for SDLC automation
 └── scripts/
-    └── init-project.sh                # Non-destructive 1-command installer with backups
+    └── init-project.sh                   # Non-destructive 1-command installer with backups
 ```
 
 ---
@@ -134,12 +135,13 @@ cp -r skills/agentic-sdlc ~/.gemini/antigravity-cli/skills/
 
 | Rule | File | Enforcement & Guarantee |
 | :--- | :--- | :--- |
-| **Transparency First** | [`AGENTS.md`](./AGENTS.md) | Agent MUST explain intent, reasoning, and target files before executing commands or editing files. |
-| **Secret & Data Safety** | [`AGENTS.md`](./AGENTS.md) | Zero secret leakage. Credentials, `.env` values, and private tokens must NEVER be committed, logged, or recorded in docs. |
+| **Transparency & Autonomy** | [`AGENTS.md`](./AGENTS.md) | Explain intent before tools; verify empirically first; batch Phase 0 decisions so approved work runs end-to-end. |
+| **Secret & Data Safety** | [`AGENTS.md`](./AGENTS.md) | Zero secret leakage. Credentials, `.env` values, and backup dumps must NEVER be committed, logged, or recorded in docs. |
 | **No Rogue Installs** | [`AGENTS.md`](./AGENTS.md) | Native-first policy. External dependencies (`npm`, `pip`, etc.) require trade-off justification & user sign-off. |
+| **DB Isolation & Safe Rollouts** | [`.agents/rules/db_environment_isolation.md`](./.agents/rules/db_environment_isolation.md) | Strict Prod/Dev/Test DB isolation, Backup-First snapshots, `Expand → Deploy → Contract` cutover, explicit Prod approval. |
 | **Initiative Tracking** | [`.agents/rules/initiative_tracking.md`](./.agents/rules/initiative_tracking.md) | Live sync with `docs/INITIATIVES.md` + dual `PRD.md` & `EXECUTION_PLAN.md` creation before code is written. |
 | **Branch & PR Protocol** | [`.agents/rules/git_branch_pr_workflow.md`](./.agents/rules/git_branch_pr_workflow.md) | Long-lived `feature/initiative-xx-...` branches, atomic Conventional Commits, co-located tests, explicit merge approval. |
-| **Subagent Delegation** | [`.agents/rules/subagent_delegation.md`](./.agents/rules/subagent_delegation.md) | Delegating complex phases to specialized subagents for clean context and parallel development. |
+| **Subagent Orchestration** | [`.agents/rules/subagent_delegation.md`](./.agents/rules/subagent_delegation.md) | Two-stage Security Audits, Adversarial Architect & Tech Lead gates, disjoint-tree parallel execution. |
 
 ---
 
@@ -147,10 +149,11 @@ cp -r skills/agentic-sdlc ~/.gemini/antigravity-cli/skills/
 
 This starter kit incorporates defense-in-depth measures for AI agent interactions:
 
-1. **Anti-Leakage Protocol:** Directives in [`AGENTS.md`](./AGENTS.md) mandate credential masking and prevent accidental exfiltration of private keys, environment variables, or database connection strings.
-2. **Rule Integrity Protection:** The included [`.github/CODEOWNERS`](./.github/CODEOWNERS) protects `.agents/`, `AGENTS.md`, `CLAUDE.md`, `skills/`, `scripts/`, and `.github/` from unreviewed PR tampering (replace `@sparrownet` with your own handle/team and enable Branch Protection / Rulesets requiring Code Owner reviews on `main`).
-3. **Safe, Non-Destructive Installer:** `scripts/init-project.sh` uses strict error handling (`set -euo pipefail`), refuses to overwrite symlinks, and creates collision-safe timestamped backups of modified files to prevent data loss.
-4. **Supply-Chain Guard:** Autonomous package installations are blocked by default, protecting development environments against dependency confusion and typo-squatted malicious packages.
+1. **Two-Stage Security Audits:** Read-only `security_auditor` runs both Pre-PRD (architecture & threat model) and Pre-PR (actual code diff) before shipping high-risk changes.
+2. **Anti-Leakage & Backup Hygiene:** Directives in [`AGENTS.md`](./AGENTS.md) and `.gitignore` prevent credential exfiltration and ensure database backups (`backups/`, `*.sql`, `*.dump`, `*.csv`, `*backup*.json`) never enter Git.
+3. **Rule Integrity Protection:** The included [`.github/CODEOWNERS`](./.github/CODEOWNERS) protects `.agents/`, `AGENTS.md`, `CLAUDE.md`, `skills/`, `scripts/`, and `.github/` from unreviewed PR tampering (replace `@sparrownet` with your own handle/team and enable Branch Protection / Rulesets requiring Code Owner reviews on `main`).
+4. **Safe, Non-Destructive Installer:** `scripts/init-project.sh` uses strict error handling (`set -euo pipefail`), refuses to overwrite symlinks, and creates collision-safe timestamped backups of modified files.
+5. **Supply-Chain Guard:** Autonomous package installations are blocked by default, protecting development environments against dependency confusion and typo-squatted malicious packages.
 
 ---
 
@@ -160,29 +163,31 @@ Initiatives tracked in `docs/INITIATIVES.md` transition through the following st
 
 | Badge | Status | Description |
 | :---: | :--- | :--- |
-| 📝 | **`In Definition`** | Requirements gathering, PRD drafting, and technical feasibility review. |
-| 🛠️ | **`Ready for R&D`** | PRD & Execution Plan approved, architecture validated, ready for branch creation. |
+| 📝 | **`In Definition`** | Requirements gathering, PRD drafting, and pre-flight security/architecture review. |
+| 🛠️ | **`Ready for R&D`** | PRD & Execution Plan approved, API contracts locked, ready for implementation. |
 | 🚧 | **`In Progress`** | Actively being developed on dedicated initiative branch with atomic commits. |
-| 🔍 | **`In Review`** | PR opened, test harness passing 100%, awaiting user verification. |
-| ✅ | **`Done`** | Merged into `main`, verified green in production/staging. |
+| 🔍 | **`In Review`** | PR opened, tests & Pre-PR Security Diff Audit passing 100%, awaiting user approval. |
+| ✅ | **`Done`** | Status synced, merged into `main`, verified live. |
 | ⏸️ | **`On Hold`** | Temporarily paused pending external dependencies or scope adjustment. |
 
 ---
 
 ## 🤖 Subagent Orchestration Matrix
 
-When executing complex initiatives, work is divided across specialized subagents to keep context clean and maximize parallelism:
+When executing complex initiatives, work is divided across specialized subagents to keep context clean, catch flaws early, and maximize safe parallelism:
 
-| Subagent Role | Primary Focus | Key Responsibilities |
-| :--- | :--- | :--- |
-| **Backend & Core Logic Specialist** | Server & Core Architecture | Core engines, algorithms, API contracts, domain logic, unit tests. |
-| **Frontend & UI Specialist** | User Interface & State | Responsive components, state management, accessibility, UI testing. |
-| **Architect Reviewer** | System Design & Audits | Cross-cutting architecture reviews, contract validation, security verification. |
-| **QA & Test Specialist** | Verification & Coverage | End-to-end test suites, regression testing, test harness validation. |
+| Subagent Role | Mode | Key Responsibilities |
+| :--- | :---: | :--- |
+| **Security Auditor** | Read-Only | Stage A Pre-PRD threat model & Stage B Pre-PR diff audit (auth, IDOR, SSRF, XSS, secrets, prompt injection). |
+| **Adversarial Architect Reviewer** | Read-Only | Cross-check PRD/Plan against live codebase for cutover races, CSP/framework traps, and breaking schema changes. |
+| **Chief Tech Lead** | Read-Only | Lock exact Backend ↔ Frontend API contracts, test impact, and rollback playbooks before coding. |
+| **Product / Domain Specialist** | Read-Only | Evaluate UX ergonomics, latency-vs-accuracy trade-offs, non-goals, and measurable KPIs. |
+| **Backend & Data Engineer** | Write | Server routes, DB schemas, 2-phase migrations, auth/security services, workers, and backend tests. |
+| **Frontend & UI Engineer** | Write | UI components, state management, cache hygiene, static builds, and UI tests. |
+| **QA & Test Specialist** | Write | Full regression suites, security test matrices, E2E verification, and build checks. |
 
 ---
 
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE). Feel free to adapt and use it across your teams and projects!
-
